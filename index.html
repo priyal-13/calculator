@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CalcPro — Advanced Calculator</title>
+  <link rel="stylesheet" href="style.css" />
+  <!-- Google Fonts: Orbitron (display) + DM Mono (numbers) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=DM+Mono:wght@300;400;500&family=Inter:wght@300;400;500&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- ═══════════════════════════════════════════
+       APP WRAPPER
+  ═══════════════════════════════════════════ -->
+  <div class="app-wrapper">
+
+    <!-- Top Bar -->
+    <header class="top-bar">
+      <span class="app-brand">CALC<span class="brand-accent">PRO</span></span>
+
+      <div class="top-controls">
+        <!-- Mode Toggle: Basic / Scientific -->
+        <button class="mode-btn" id="modeToggle" title="Toggle Scientific Mode">
+          <span class="mode-icon">∑</span>
+          <span class="mode-label">SCI</span>
+        </button>
+
+        <!-- History Panel Toggle -->
+        <button class="icon-btn" id="historyToggle" title="Calculation History">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/>
+            <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/>
+          </svg>
+        </button>
+
+        <!-- Theme Toggle -->
+        <button class="icon-btn theme-btn" id="themeToggle" title="Toggle Theme">
+          <svg class="sun-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/>
+            <line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/>
+            <line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+          </svg>
+          <svg class="moon-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- ═══════════════════════════════════════════
+         MAIN LAYOUT: Calculator + History Panel
+    ═══════════════════════════════════════════ -->
+    <main class="main-layout">
+
+      <!-- ── HISTORY PANEL ── -->
+      <aside class="history-panel" id="historyPanel">
+        <div class="history-header">
+          <h2>History</h2>
+          <button class="clear-history-btn" id="clearHistory">Clear All</button>
+        </div>
+        <ul class="history-list" id="historyList">
+          <li class="history-empty">No calculations yet</li>
+        </ul>
+      </aside>
+
+      <!-- ── CALCULATOR ── -->
+      <section class="calculator" id="calculator">
+
+        <!-- Display -->
+        <div class="display-panel">
+          <div class="display-expression" id="expression">0</div>
+          <div class="display-result" id="result"></div>
+          <div class="display-meta">
+            <span class="memory-indicator" id="memIndicator">M</span>
+            <span class="angle-mode" id="angleMode">DEG</span>
+          </div>
+        </div>
+
+        <!-- ── SCIENTIFIC PANEL (hidden by default) ── -->
+        <div class="sci-panel" id="sciPanel">
+          <div class="sci-grid">
+            <!-- Row 1 -->
+            <button class="btn btn-sci" data-action="sin">sin</button>
+            <button class="btn btn-sci" data-action="cos">cos</button>
+            <button class="btn btn-sci" data-action="tan">tan</button>
+            <button class="btn btn-sci" data-action="log">log</button>
+            <button class="btn btn-sci" data-action="ln">ln</button>
+
+            <!-- Row 2 -->
+            <button class="btn btn-sci" data-action="asin">asin</button>
+            <button class="btn btn-sci" data-action="acos">acos</button>
+            <button class="btn btn-sci" data-action="atan">atan</button>
+            <button class="btn btn-sci" data-action="exp">eˣ</button>
+            <button class="btn btn-sci" data-action="pow10">10ˣ</button>
+
+            <!-- Row 3 -->
+            <button class="btn btn-sci" data-action="sqrt">√x</button>
+            <button class="btn btn-sci" data-action="cbrt">∛x</button>
+            <button class="btn btn-sci" data-action="square">x²</button>
+            <button class="btn btn-sci" data-action="cube">x³</button>
+            <button class="btn btn-sci" data-action="inv">1/x</button>
+
+            <!-- Row 4 -->
+            <button class="btn btn-sci" data-action="pi">π</button>
+            <button class="btn btn-sci" data-action="e">e</button>
+            <button class="btn btn-sci" data-action="fact">n!</button>
+            <button class="btn btn-sci" data-action="abs">|x|</button>
+            <button class="btn btn-sci angle-toggle" id="angleToggle">RAD</button>
+          </div>
+        </div>
+
+        <!-- ── MEMORY ROW ── -->
+        <div class="mem-row">
+          <button class="btn btn-mem" data-action="mc">MC</button>
+          <button class="btn btn-mem" data-action="mr">MR</button>
+          <button class="btn btn-mem" data-action="ms">MS</button>
+          <button class="btn btn-mem" data-action="mplus">M+</button>
+          <button class="btn btn-mem" data-action="mminus">M−</button>
+        </div>
+
+        <!-- ── MAIN KEYPAD ── -->
+        <div class="keypad">
+
+          <!-- Row 1: Clear, backspace, %, ÷ -->
+          <button class="btn btn-clear span-1" data-action="allclear">AC</button>
+          <button class="btn btn-clear" data-action="ce">CE</button>
+          <button class="btn btn-op-light" data-action="backspace">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18">
+              <path d="M21 4H8l-7 8 7 8h13a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2z"/>
+              <line x1="18" y1="9" x2="12" y2="15"/><line x1="12" y1="9" x2="18" y2="15"/>
+            </svg>
+          </button>
+          <button class="btn btn-op" data-action="÷">÷</button>
+
+          <!-- Row 2: 7, 8, 9, × -->
+          <button class="btn btn-num" data-action="7">7</button>
+          <button class="btn btn-num" data-action="8">8</button>
+          <button class="btn btn-num" data-action="9">9</button>
+          <button class="btn btn-op" data-action="×">×</button>
+
+          <!-- Row 3: 4, 5, 6, − -->
+          <button class="btn btn-num" data-action="4">4</button>
+          <button class="btn btn-num" data-action="5">5</button>
+          <button class="btn btn-num" data-action="6">6</button>
+          <button class="btn btn-op" data-action="−">−</button>
+
+          <!-- Row 4: 1, 2, 3, + -->
+          <button class="btn btn-num" data-action="1">1</button>
+          <button class="btn btn-num" data-action="2">2</button>
+          <button class="btn btn-num" data-action="3">3</button>
+          <button class="btn btn-op" data-action="+">+</button>
+
+          <!-- Row 5: ±, 0, ., = -->
+          <button class="btn btn-op-light" data-action="toggle">±</button>
+          <button class="btn btn-num" data-action="0">0</button>
+          <button class="btn btn-num" data-action=".">.</button>
+          <button class="btn btn-equals" data-action="=">=</button>
+
+          <!-- Row 6: Extra ops -->
+          <button class="btn btn-op-light" data-action="%">%</button>
+          <button class="btn btn-op-light" data-action="mod">mod</button>
+          <button class="btn btn-op-light" data-action="pow">xʸ</button>
+          <button class="btn btn-op-light" data-action="(">(</button>
+          <!-- NOTE: row wraps, ) is pushed to a flex continuation -->
+        </div>
+
+        <!-- Extra row for parentheses / graph -->
+        <div class="extra-row">
+          <button class="btn btn-op-light wide" data-action=")">)</button>
+          <button class="btn btn-op-light wide" id="graphBtn" data-action="graph">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14">
+              <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/>
+            </svg>
+            Graph
+          </button>
+        </div>
+
+      </section>
+    </main>
+
+    <!-- ═══════════════════════════════════════════
+         GRAPH MODAL
+    ═══════════════════════════════════════════ -->
+    <div class="modal-overlay" id="graphModal">
+      <div class="modal">
+        <div class="modal-header">
+          <h3>Graph Visualizer</h3>
+          <button class="modal-close" id="closeGraph">✕</button>
+        </div>
+        <div class="modal-body">
+          <div class="graph-input-row">
+            <span class="graph-label">f(x) =</span>
+            <input class="graph-input" id="graphInput" type="text" placeholder="e.g. Math.sin(x) * x" />
+            <button class="graph-plot-btn" id="plotBtn">Plot</button>
+          </div>
+          <canvas id="graphCanvas" width="480" height="320"></canvas>
+        </div>
+      </div>
+    </div>
+
+    <!-- Keyboard shortcut hint -->
+    <div class="kb-hint" id="kbHint">
+      <span>⌨ Keyboard ready</span>
+    </div>
+
+  </div><!-- /app-wrapper -->
+
+  <script src="script.js"></script>
+</body>
+</html>

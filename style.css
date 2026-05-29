@@ -1,0 +1,682 @@
+/* ════════════════════════════════════════════════════
+   CalcPro — style.css
+   Aesthetic: Retro-Futuristic / Dark Engineering Terminal
+   Fonts: Orbitron (brand) · DM Mono (numbers) · Inter (UI)
+════════════════════════════════════════════════════ */
+
+/* ── 1. DESIGN TOKENS ──────────────────────────────── */
+:root {
+  /* Dark theme (default) */
+  --bg-body:        #0a0c10;
+  --bg-app:         #0f1117;
+  --bg-calc:        #131620;
+  --bg-display:     #0a0c10;
+  --bg-key-num:     #1c2030;
+  --bg-key-op:      #1e2540;
+  --bg-key-op-lt:   #171d2e;
+  --bg-key-sci:     #151c2c;
+  --bg-key-mem:     #12181f;
+  --bg-key-clear:   #2a1520;
+  --bg-key-eq:      #1a3a5c;
+  --bg-history:     #0e1118;
+  --bg-modal:       #131620;
+
+  --clr-eq:         #00d4ff;
+  --clr-eq-glow:    rgba(0, 212, 255, 0.35);
+  --clr-op:         #4a9eff;
+  --clr-op-lt:      #7c8db5;
+  --clr-clear:      #ff4d6d;
+  --clr-clear-glow: rgba(255, 77, 109, 0.3);
+  --clr-sci:        #a78bfa;
+  --clr-mem:        #34d399;
+  --clr-num:        #e2e8f0;
+  --clr-display:    #ffffff;
+  --clr-expr:       #94a3b8;
+  --clr-brand:      #00d4ff;
+  --clr-accent:     #ff6b35;
+  --clr-grid-line:  #1e2435;
+  --clr-border:     #1e2640;
+  --clr-text-muted: #4a5568;
+  --clr-history-bg: #161c2c;
+  --clr-history-hover: #1e2640;
+
+  --key-radius:     12px;
+  --calc-radius:    24px;
+  --shadow-key:     0 4px 12px rgba(0,0,0,0.4);
+  --shadow-calc:    0 24px 80px rgba(0,0,0,0.6);
+  --transition:     all 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+
+  --font-brand:     'Orbitron', monospace;
+  --font-num:       'DM Mono', monospace;
+  --font-ui:        'Inter', sans-serif;
+}
+
+/* Light theme */
+[data-theme="light"] {
+  --bg-body:        #e8edf5;
+  --bg-app:         #f0f4fa;
+  --bg-calc:        #ffffff;
+  --bg-display:     #f0f4fa;
+  --bg-key-num:     #e8edf5;
+  --bg-key-op:      #dae4f7;
+  --bg-key-op-lt:   #e2e8f2;
+  --bg-key-sci:     #ede9f8;
+  --bg-key-mem:     #e4f7ef;
+  --bg-key-clear:   #fde8ec;
+  --bg-key-eq:      #cce8ff;
+  --bg-history:     #f5f8ff;
+  --bg-modal:       #ffffff;
+
+  --clr-eq:         #0077cc;
+  --clr-eq-glow:    rgba(0, 119, 204, 0.2);
+  --clr-op:         #1a6bbf;
+  --clr-op-lt:      #5568a0;
+  --clr-clear:      #d03050;
+  --clr-clear-glow: rgba(208, 48, 80, 0.15);
+  --clr-sci:        #6d4fa8;
+  --clr-mem:        #1a7a55;
+  --clr-num:        #1a2038;
+  --clr-display:    #0a0f1e;
+  --clr-expr:       #4a5568;
+  --clr-brand:      #0055cc;
+  --clr-accent:     #e05a20;
+  --clr-grid-line:  #dde3ef;
+  --clr-border:     #c8d4e8;
+  --clr-text-muted: #8899bb;
+  --clr-history-bg: #f0f4fb;
+  --clr-history-hover: #e2e8f5;
+}
+
+/* ── 2. RESET & BASE ──────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { font-size: 16px; }
+
+body {
+  font-family: var(--font-ui);
+  background: var(--bg-body);
+  color: var(--clr-num);
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  transition: background 0.3s ease, color 0.3s ease;
+  /* Subtle dot-grid background texture */
+  background-image: radial-gradient(circle, var(--clr-grid-line) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+/* ── 3. APP WRAPPER ──────────────────────────────── */
+.app-wrapper {
+  width: 100%;
+  max-width: 880px;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+/* ── 4. TOP BAR ──────────────────────────────────── */
+.top-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 20px;
+  background: var(--bg-app);
+  border: 1px solid var(--clr-border);
+  border-bottom: none;
+  border-radius: 20px 20px 0 0;
+  backdrop-filter: blur(12px);
+}
+
+.app-brand {
+  font-family: var(--font-brand);
+  font-size: 1.1rem;
+  font-weight: 900;
+  letter-spacing: 0.2em;
+  color: var(--clr-num);
+}
+.brand-accent { color: var(--clr-brand); }
+
+.top-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Icon / mode buttons */
+.icon-btn, .mode-btn {
+  background: var(--bg-key-op-lt);
+  border: 1px solid var(--clr-border);
+  border-radius: 8px;
+  color: var(--clr-op-lt);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 7px 10px;
+  font-family: var(--font-brand);
+  font-size: 0.65rem;
+  letter-spacing: 0.05em;
+  transition: var(--transition);
+}
+.icon-btn svg { width: 16px; height: 16px; }
+.icon-btn:hover, .mode-btn:hover {
+  background: var(--bg-key-op);
+  color: var(--clr-op);
+  border-color: var(--clr-op);
+  box-shadow: 0 0 8px rgba(74, 158, 255, 0.2);
+}
+.mode-btn.active {
+  background: var(--bg-key-op);
+  color: var(--clr-sci);
+  border-color: var(--clr-sci);
+  box-shadow: 0 0 10px rgba(167, 139, 250, 0.3);
+}
+.mode-icon { font-size: 1rem; }
+
+/* Sun/moon icons swap based on theme */
+[data-theme="dark"] .sun-icon { display: none; }
+[data-theme="dark"] .moon-icon { display: block; }
+[data-theme="light"] .sun-icon { display: block; }
+[data-theme="light"] .moon-icon { display: none; }
+
+/* ── 5. MAIN LAYOUT ──────────────────────────────── */
+.main-layout {
+  display: flex;
+  background: var(--bg-app);
+  border: 1px solid var(--clr-border);
+  border-top: none;
+  border-radius: 0 0 20px 20px;
+  overflow: hidden;
+  box-shadow: var(--shadow-calc);
+  transition: background 0.3s ease;
+}
+
+/* ── 6. HISTORY PANEL ──────────────────────────────── */
+.history-panel {
+  width: 0;
+  min-width: 0;
+  overflow: hidden;
+  background: var(--bg-history);
+  border-right: 1px solid var(--clr-border);
+  transition: width 0.35s cubic-bezier(0.4, 0, 0.2, 1), min-width 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+  display: flex;
+  flex-direction: column;
+}
+.history-panel.open {
+  width: 240px;
+  min-width: 200px;
+}
+
+.history-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--clr-border);
+  white-space: nowrap;
+}
+.history-header h2 {
+  font-family: var(--font-brand);
+  font-size: 0.7rem;
+  letter-spacing: 0.15em;
+  color: var(--clr-op-lt);
+}
+.clear-history-btn {
+  background: none;
+  border: 1px solid var(--clr-border);
+  border-radius: 6px;
+  color: var(--clr-clear);
+  font-size: 0.65rem;
+  padding: 3px 8px;
+  cursor: pointer;
+  transition: var(--transition);
+}
+.clear-history-btn:hover { background: var(--clr-clear); color: white; }
+
+.history-list {
+  list-style: none;
+  overflow-y: auto;
+  flex: 1;
+  padding: 8px;
+  scrollbar-width: thin;
+  scrollbar-color: var(--clr-border) transparent;
+}
+.history-list::-webkit-scrollbar { width: 4px; }
+.history-list::-webkit-scrollbar-thumb { background: var(--clr-border); border-radius: 2px; }
+
+.history-empty {
+  color: var(--clr-text-muted);
+  font-size: 0.75rem;
+  text-align: center;
+  padding: 24px 12px;
+  white-space: nowrap;
+}
+
+.history-item {
+  background: var(--clr-history-bg);
+  border: 1px solid var(--clr-border);
+  border-radius: 8px;
+  padding: 10px 12px;
+  margin-bottom: 6px;
+  cursor: pointer;
+  transition: var(--transition);
+  white-space: nowrap;
+  overflow: hidden;
+}
+.history-item:hover { background: var(--clr-history-hover); border-color: var(--clr-op); }
+.history-expr {
+  font-size: 0.65rem;
+  color: var(--clr-expr);
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-family: var(--font-num);
+  margin-bottom: 3px;
+}
+.history-res {
+  font-size: 0.9rem;
+  color: var(--clr-display);
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-family: var(--font-num);
+  font-weight: 500;
+}
+
+/* ── 7. CALCULATOR SECTION ──────────────────────────── */
+.calculator {
+  flex: 1;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+}
+
+/* ── 8. DISPLAY PANEL ──────────────────────────────── */
+.display-panel {
+  background: var(--bg-display);
+  border: 1px solid var(--clr-border);
+  border-radius: 16px;
+  padding: 20px 24px 16px;
+  min-height: 110px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  position: relative;
+  overflow: hidden;
+}
+/* Subtle glow line at top of display */
+.display-panel::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 10%; right: 10%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--clr-brand), transparent);
+  opacity: 0.5;
+}
+
+.display-meta {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+.memory-indicator {
+  font-family: var(--font-brand);
+  font-size: 0.6rem;
+  letter-spacing: 0.1em;
+  color: var(--clr-mem);
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+.memory-indicator.active { opacity: 1; }
+.angle-mode {
+  font-family: var(--font-brand);
+  font-size: 0.6rem;
+  letter-spacing: 0.1em;
+  color: var(--clr-sci);
+}
+
+.display-expression {
+  font-family: var(--font-num);
+  font-size: 1rem;
+  color: var(--clr-expr);
+  text-align: right;
+  min-height: 1.4em;
+  word-break: break-all;
+  line-height: 1.4;
+  transition: var(--transition);
+}
+
+.display-result {
+  font-family: var(--font-num);
+  font-size: 2.4rem;
+  font-weight: 500;
+  color: var(--clr-display);
+  text-align: right;
+  line-height: 1.1;
+  word-break: break-all;
+  transition: var(--transition);
+  min-height: 1.1em;
+}
+/* Overflow: shrink large numbers */
+.display-result.shrink   { font-size: 1.8rem; }
+.display-result.shrink2  { font-size: 1.4rem; }
+.display-result.shrink3  { font-size: 1rem; }
+
+/* Pop animation when result appears */
+@keyframes popIn {
+  0%   { transform: scale(0.96); opacity: 0.7; }
+  60%  { transform: scale(1.02); }
+  100% { transform: scale(1);    opacity: 1;   }
+}
+.display-result.animate { animation: popIn 0.2s ease forwards; }
+
+/* ── 9. SCIENTIFIC PANEL ──────────────────────────── */
+.sci-panel {
+  overflow: hidden;
+  max-height: 0;
+  transition: max-height 0.35s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.2s;
+  opacity: 0;
+}
+.sci-panel.open { max-height: 200px; opacity: 1; }
+
+.sci-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 6px;
+}
+
+/* ── 10. MEMORY ROW ──────────────────────────────── */
+.mem-row {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 6px;
+}
+
+/* ── 11. KEYPAD ──────────────────────────────────── */
+.keypad {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+}
+
+.extra-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+/* ── 12. BUTTON BASE ──────────────────────────────── */
+.btn {
+  border: 1px solid var(--clr-border);
+  border-radius: var(--key-radius);
+  cursor: pointer;
+  font-family: var(--font-num);
+  font-size: 0.9rem;
+  font-weight: 500;
+  padding: 14px 10px;
+  transition: var(--transition);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  position: relative;
+  overflow: hidden;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  box-shadow: var(--shadow-key);
+}
+/* Ripple pseudo-element */
+.btn::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: white;
+  opacity: 0;
+  border-radius: inherit;
+  transition: opacity 0.1s;
+}
+.btn:active::after { opacity: 0.08; }
+.btn:active { transform: scale(0.95); box-shadow: none; }
+
+/* Number buttons */
+.btn-num {
+  background: var(--bg-key-num);
+  color: var(--clr-num);
+}
+.btn-num:hover { background: var(--bg-key-op-lt); border-color: var(--clr-op-lt); }
+
+/* Operator buttons */
+.btn-op {
+  background: var(--bg-key-op);
+  color: var(--clr-op);
+  font-size: 1.1rem;
+}
+.btn-op:hover { border-color: var(--clr-op); box-shadow: 0 0 10px rgba(74, 158, 255, 0.2); }
+
+/* Light operator buttons */
+.btn-op-light {
+  background: var(--bg-key-op-lt);
+  color: var(--clr-op-lt);
+}
+.btn-op-light:hover { border-color: var(--clr-op-lt); color: var(--clr-num); }
+
+/* Scientific buttons */
+.btn-sci {
+  background: var(--bg-key-sci);
+  color: var(--clr-sci);
+  font-size: 0.75rem;
+  padding: 10px 6px;
+  border-radius: 8px;
+}
+.btn-sci:hover { border-color: var(--clr-sci); box-shadow: 0 0 8px rgba(167, 139, 250, 0.2); }
+.angle-toggle { color: var(--clr-op); }
+
+/* Memory buttons */
+.btn-mem {
+  background: var(--bg-key-mem);
+  color: var(--clr-mem);
+  font-size: 0.72rem;
+  padding: 8px 4px;
+  border-radius: 8px;
+}
+.btn-mem:hover { border-color: var(--clr-mem); box-shadow: 0 0 8px rgba(52, 211, 153, 0.2); }
+
+/* Clear buttons */
+.btn-clear {
+  background: var(--bg-key-clear);
+  color: var(--clr-clear);
+}
+.btn-clear:hover { border-color: var(--clr-clear); box-shadow: 0 0 10px var(--clr-clear-glow); }
+
+/* Equals button */
+.btn-equals {
+  background: var(--bg-key-eq);
+  color: var(--clr-eq);
+  font-size: 1.2rem;
+  border-color: rgba(0, 212, 255, 0.2);
+  box-shadow: 0 4px 16px var(--clr-eq-glow);
+}
+.btn-equals:hover {
+  border-color: var(--clr-eq);
+  box-shadow: 0 0 24px var(--clr-eq-glow), 0 4px 16px var(--clr-eq-glow);
+}
+[data-theme="light"] .btn-equals {
+  box-shadow: 0 4px 16px rgba(0, 119, 204, 0.15);
+}
+
+/* Wide button variant */
+.btn.wide { width: 100%; }
+
+/* Keyboard-active highlight */
+.btn.kb-active {
+  border-color: var(--clr-brand);
+  box-shadow: 0 0 12px rgba(0, 212, 255, 0.3);
+  transform: scale(0.95);
+}
+
+/* ── 13. GRAPH MODAL ──────────────────────────────── */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.7);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s;
+  backdrop-filter: blur(4px);
+}
+.modal-overlay.open { opacity: 1; pointer-events: all; }
+
+.modal {
+  background: var(--bg-modal);
+  border: 1px solid var(--clr-border);
+  border-radius: 20px;
+  width: 540px;
+  max-width: 95vw;
+  overflow: hidden;
+  box-shadow: 0 32px 80px rgba(0,0,0,0.5);
+  transform: translateY(12px) scale(0.98);
+  transition: transform 0.25s cubic-bezier(0.4,0,0.2,1);
+}
+.modal-overlay.open .modal { transform: translateY(0) scale(1); }
+
+.modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--clr-border);
+}
+.modal-header h3 {
+  font-family: var(--font-brand);
+  font-size: 0.75rem;
+  letter-spacing: 0.15em;
+  color: var(--clr-sci);
+}
+.modal-close {
+  background: none;
+  border: none;
+  color: var(--clr-text-muted);
+  font-size: 1rem;
+  cursor: pointer;
+  transition: var(--transition);
+  padding: 4px 8px;
+  border-radius: 6px;
+}
+.modal-close:hover { color: var(--clr-clear); background: var(--bg-key-clear); }
+
+.modal-body { padding: 16px 20px 20px; }
+
+.graph-input-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+.graph-label {
+  font-family: var(--font-num);
+  font-size: 0.9rem;
+  color: var(--clr-sci);
+  white-space: nowrap;
+}
+.graph-input {
+  flex: 1;
+  background: var(--bg-display);
+  border: 1px solid var(--clr-border);
+  border-radius: 8px;
+  color: var(--clr-display);
+  font-family: var(--font-num);
+  font-size: 0.85rem;
+  padding: 8px 12px;
+  outline: none;
+  transition: var(--transition);
+}
+.graph-input:focus { border-color: var(--clr-sci); box-shadow: 0 0 8px rgba(167,139,250,0.2); }
+.graph-plot-btn {
+  background: var(--bg-key-sci);
+  border: 1px solid var(--clr-sci);
+  border-radius: 8px;
+  color: var(--clr-sci);
+  font-family: var(--font-brand);
+  font-size: 0.65rem;
+  letter-spacing: 0.1em;
+  padding: 8px 14px;
+  cursor: pointer;
+  transition: var(--transition);
+  white-space: nowrap;
+}
+.graph-plot-btn:hover { background: var(--clr-sci); color: white; }
+
+#graphCanvas {
+  width: 100%;
+  height: auto;
+  border-radius: 10px;
+  border: 1px solid var(--clr-border);
+  background: var(--bg-display);
+  display: block;
+}
+
+/* ── 14. KEYBOARD HINT ──────────────────────────────── */
+.kb-hint {
+  text-align: center;
+  padding: 8px;
+  font-size: 0.65rem;
+  color: var(--clr-text-muted);
+  letter-spacing: 0.08em;
+  font-family: var(--font-brand);
+}
+
+/* ── 15. ERROR STATE ──────────────────────────────── */
+.display-result.error { color: var(--clr-clear); font-size: 1.2rem; }
+
+/* ── 16. SCROLLBAR (global) ──────────────────────────── */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--clr-border); border-radius: 3px; }
+
+/* ── 17. RESPONSIVE ──────────────────────────────── */
+@media (max-width: 600px) {
+  body { padding: 8px; align-items: flex-start; }
+  .app-wrapper { max-width: 100%; }
+
+  .history-panel.open { width: 180px; min-width: 160px; }
+
+  .display-result { font-size: 2rem; }
+  .display-result.shrink { font-size: 1.5rem; }
+  .display-result.shrink2 { font-size: 1.2rem; }
+
+  .btn { padding: 12px 8px; font-size: 0.85rem; }
+  .btn-sci { padding: 8px 4px; font-size: 0.7rem; }
+
+  .sci-grid { grid-template-columns: repeat(5, 1fr); gap: 4px; }
+  .keypad { gap: 6px; }
+  .extra-row { gap: 6px; }
+
+  .kb-hint { display: none; }
+}
+
+@media (max-width: 380px) {
+  .top-bar { padding: 10px 12px; }
+  .app-brand { font-size: 0.9rem; }
+  .mode-label { display: none; }
+  .calculator { padding: 10px; }
+  .btn { padding: 11px 6px; }
+  .keypad { gap: 5px; }
+}
+
+/* ── 18. SMOOTH THEME TRANSITION ──────────────────── */
+*, .btn, .display-panel, .history-panel, .calculator,
+.main-layout, .top-bar, .modal {
+  transition-property: background-color, border-color, color, box-shadow;
+  transition-duration: 0.25s;
+  transition-timing-function: ease;
+}
+/* But keep button press snappy */
+.btn:active { transition-duration: 0.05s; }
